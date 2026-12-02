@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>ZAYAN WEB STUDIO — Let's Talk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="app" class="app-shell">
+    <section id="homeView" class="view home-view">
+      <nav class="topbar">
+        <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZAYAN <b>WEB STUDIO</b></span></a>
+        <button class="button button-ghost" id="navLogin">Login</button>
+      </nav>
+      <div class="hero">
+        <div class="eyebrow"><span class="status-dot"></span> YOUR IDEA STARTS HERE</div>
+        <h1>Let's Talk About<br><span>Your Website!</span></h1>
+        <p>Have an idea for a website? Send me a message. I'll be happy to talk with you.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="startChat">Start a Conversation <span aria-hidden="true">↗</span></button>
+          <button class="button button-outline" id="heroLogin">Login</button>
+        </div>
+        <div class="hero-note"><span class="note-icon">✦</span> Simple conversations. Real ideas. Let's build something great.</div>
+      </div>
+      <footer class="footer">© <span id="year"></span> ZAYAN WEB STUDIO</footer>
+    </section>
+
+    <section id="authView" class="view auth-view hidden">
+      <div class="auth-card">
+        <button class="back-link" id="backHome">← Back to home</button>
+        <div class="auth-heading">
+          <div class="brand-mark large">Z</div>
+          <p class="eyebrow">WELCOME TO ZAYAN WEB STUDIO</p>
+          <h2 id="authTitle">Welcome back</h2>
+          <p id="authDescription">Login to continue your conversation.</p>
+        </div>
+        <div class="auth-tabs">
+          <button class="tab active" id="loginTab">Login</button>
+          <button class="tab" id="signupTab">Create account</button>
+        </div>
+        <form id="authForm" autocomplete="on">
+          <div id="nameField" class="field hidden"><label for="fullName">Full name</label><input id="fullName" type="text" placeholder="Your name" autocomplete="name"></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="Enter your password" required autocomplete="current-password"></div>
+          <div id="confirmField" class="field hidden"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" placeholder="Enter password again" autocomplete="new-password"></div>
+          <p id="authError" class="error" role="alert"></p>
+          <button class="button button-primary full-width" type="submit" id="authSubmit">Login</button>
+        </form>
+        <p class="auth-footnote">Your conversation stays saved in this browser.</p>
+      </div>
+    </section>
+
+    <section id="chatView" class="view chat-view hidden">
+      <header class="chat-topbar">
+        <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZAYAN <b>WEB STUDIO</b></span></a>
+        <div class="topbar-right"><span id="userLabel" class="user-label"></span><button class="button button-ghost small-button" id="userLogout">Logout</button></div>
+      </header>
+      <div class="chat-layout user-layout">
+        <section class="conversation-panel">
+          <div class="conversation-heading">
+            <div class="avatar">Z</div>
+            <div><h2>Chat with Zayan</h2><p><span class="status-dot"></span> Usually replies as soon as possible.</p></div>
+          </div>
+          <div id="userMessages" class="messages" aria-live="polite"></div>
+          <form id="userMessageForm" class="composer">
+            <input id="userMessageInput" type="text" maxlength="2000" placeholder="Type your message here..." autocomplete="off" aria-label="Type your message">
+            <button class="button button-primary send-button" type="submit">Send <span>➤</span></button>
+          </form>
+          <p class="privacy-note">Please don't share passwords or sensitive personal information.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="adminView" class="view chat-view hidden">
+      <header class="chat-topbar">
+        <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZAYAN <b>WEB STUDIO</b></span></a>
+        <div class="topbar-right"><span class="admin-label">ADMIN INBOX</span><button class="button button-ghost small-button" id="adminLogout">Logout</button></div>
+      </header>
+      <div class="admin-layout">
+        <aside class="inbox-sidebar">
+          <div class="sidebar-heading"><h2>Messages</h2><span id="inboxCount" class="count-pill">0</span></div>
+          <div id="customerList" class="customer-list"></div>
+        </aside>
+        <section class="conversation-panel admin-conversation">
+          <div id="adminConversationHeading" class="conversation-heading empty-heading">
+            <div class="avatar">Z</div><div><h2>Select a conversation</h2><p>Choose a customer to read and reply.</p></div>
+          </div>
+          <div id="adminMessages" class="messages"><div class="empty-state"><span>✉</span><p>Your customer conversations will appear here.</p></div></div>
+          <form id="adminMessageForm" class="composer">
+            <input id="adminMessageInput" type="text" maxlength="2000" placeholder="Select a customer first..." autocomplete="off" disabled aria-label="Write a reply">
+            <button class="button button-primary send-button" type="submit" disabled>Send <span>➤</span></button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
